@@ -1,0 +1,287 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#7f1717"><title>Purchase / Kharcha / Vendor | Zaayka</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script src="config.js"></script>
+<style>
+
+:root{--red:#8b1e24;--deep:#641419;--gold:#c6a15b;--ink:#211d1b;--muted:#77716c;--bg:#f7f4ef;--paper:#fff;--line:#e9e2da;--green:#28734e;--shadow:0 12px 34px rgba(40,24,18,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 80% 15%,#e9d6bd,transparent 34%),linear-gradient(135deg,#211d1b,#641419)}.login-card{width:min(420px,100%);background:#fff;border-radius:22px;padding:32px;box-shadow:0 25px 80px #0004}.logo{display:flex;align-items:center;gap:12px;margin-bottom:28px}.logo-mark{width:46px;height:46px;border-radius:14px;background:var(--red);color:#fff;display:grid;place-items:center;font:26px Georgia}.logo strong{letter-spacing:.16em;font-size:15px}.logo small{display:block;color:var(--muted);font-size:10px;letter-spacing:.2em;margin-top:4px}.login-card h1{font:500 30px Georgia;margin:0 0 8px}.muted{color:var(--muted)}.login-card p{font-size:13px;line-height:1.6;margin:0 0 22px}.field{display:grid;gap:7px;margin:13px 0}.field label{font-size:11px;font-weight:750;color:#514a45}.field input,.field select,.field textarea,.toolbar input,.toolbar select{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}.btn{border:0;border-radius:10px;background:var(--red);color:white;padding:11px 16px;font-size:12px;font-weight:750}.btn:hover{background:#a52a31}.btn:disabled{opacity:.55;cursor:wait}.btn.secondary{background:#f2ece5;color:var(--ink)}.btn.dark{background:var(--ink)}.btn.danger{background:#a32b2b}.btn.small{padding:8px 11px}.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:#211d1b;color:#fff;padding:24px 17px;display:flex;flex-direction:column;z-index:5}.sidebar .logo{padding:0 8px;margin-bottom:34px}.sidebar .logo-mark{background:var(--red)}.sidebar .logo small{color:#bdb1a7}.nav-label{font-size:9px;color:#a99b90;letter-spacing:.2em;padding:0 12px;margin:10px 0}.nav-btn{width:100%;border:0;background:transparent;color:#d8cec6;text-align:left;padding:13px 12px;border-radius:10px;font-size:12px;margin:2px 0}.nav-btn.active,.nav-btn:hover{background:#3b302c;color:#fff}.nav-btn span{display:inline-block;width:25px}.side-bottom{margin-top:auto}.main{margin-left:245px;padding:26px 30px;max-width:1600px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:25px}.topbar h1{font:500 30px Georgia;margin:0}.topbar p{font-size:12px;color:var(--muted);margin:6px 0 0}.top-actions{display:flex;gap:9px;align-items:center}.status-dot{width:8px;height:8px;border-radius:50%;background:#b7a99d;display:inline-block;margin-right:6px}.status-dot.ok{background:#3d9a68}.status-text{font-size:11px;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}.stat{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:var(--shadow)}.stat .label{font-size:11px;color:var(--muted)}.stat strong{display:block;font:500 27px Georgia;margin:10px 0 4px}.stat small{font-size:10px;color:var(--muted)}.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:var(--shadow);margin-bottom:18px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.panel-head h2{font:500 21px Georgia;margin:0}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.toolbar input{max-width:260px}.toolbar select{max-width:180px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:700px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #f0ebe5;font-size:11px;vertical-align:middle}th{color:var(--muted);font-weight:750;background:#fcfaf7}td strong{font-size:12px}.pill{display:inline-block;border-radius:30px;padding:5px 9px;font-size:9px;font-weight:800;background:#f3eee8;color:#66584c}.pill.green{background:#e7f4eb;color:#28734e}.pill.red{background:#fae9e7;color:#a32b2b}.pill.gold{background:#f8f0dc;color:#8b6723}.actions{display:flex;gap:6px;flex-wrap:wrap}.thumb{width:42px;height:42px;object-fit:cover;border-radius:9px;background:#f2ece5}.empty{padding:35px;text-align:center;color:var(--muted);font-size:12px}.section{display:none}.section.active{display:block}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.form-grid .wide{grid-column:1/-1}.modal{position:fixed;inset:0;background:#17110f88;z-index:20;display:none;place-items:center;padding:18px}.modal.show{display:grid}.modal-card{background:#fff;border-radius:18px;padding:23px;width:min(620px,100%);max-height:92vh;overflow:auto}.modal-card h2{font:500 25px Georgia;margin:0 0 8px}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}.preview{width:74px;height:74px;object-fit:cover;border-radius:12px;background:#f2ece5}.notice{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#211d1b;color:white;padding:12px 18px;border-radius:30px;font-size:12px;opacity:0;transition:.2s;z-index:40;max-width:90%;text-align:center}.notice.show{opacity:1;transform:translate(-50%,0)}.mobile-menu{display:none}
+@media(max-width:900px){.sidebar{width:205px}.main{margin-left:205px;padding:22px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.sidebar{width:0;padding:0;overflow:hidden;transition:.2s}.sidebar.open{width:245px;padding:20px 15px}.main{margin-left:0;padding:17px}.mobile-menu{display:inline-block}.topbar h1{font-size:24px}.topbar{align-items:flex-start}.top-actions .status-text{display:none}.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:23px}.panel{padding:14px}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}.tcard{border:1px solid var(--line);border-radius:15px;padding:16px;background:#fff;box-shadow:var(--shadow)}.tcard.unpaid{border-left:5px solid #a32b2b}.tcard.paidc{border-left:5px solid var(--green)}.thead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.thead b{font:500 21px Georgia}.tord{padding:9px 0;border-top:1px solid #f0ebe5;font-size:11px}.tord small{color:var(--muted)}.ttot{display:flex;justify-content:space-between;font-weight:800;font-size:13px;margin:10px 0}
+
+
+/* config.js ki dark styling ko admin jaisa karne ke liye */
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+body #login:not([hidden]){max-width:none;margin:0;padding:20px;min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 80% 15%,#e9d6bd,transparent 34%),linear-gradient(135deg,#211d1b,#641419)}
+body #login .card{width:min(420px,100%);background:#fff;color:var(--ink);border:0;border-radius:22px;padding:32px;box-shadow:0 25px 80px #0004;margin:0}
+body #login .card h2{font:500 28px Georgia;margin:0 0 14px}
+body #login input{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;margin:6px 0}
+body #login button{background:var(--red);color:#fff;border-radius:10px;padding:11px 16px;font-size:12px;width:100%;margin:8px 0 0}
+body #login button.alt{background:#f2ece5;color:var(--ink)}
+main.main{max-width:1600px;margin:0 0 0 245px;padding:26px 30px}
+body .field input,body .field select{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;margin:0}
+body .toolbar input{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;margin:0}
+body .btn{margin:0;font-weight:750;border-radius:10px}
+body .btn.small{padding:7px 10px;font-size:11px}
+body .btn.secondary{background:#f2ece5;color:var(--ink)}
+body .btn.danger{background:#a32b2b;color:#fff}
+body .panel small,body .stat small{color:var(--muted)}
+.due{color:#a32b2b;font-weight:800}.ok{color:var(--green);font-weight:800}
+.bar{height:8px;background:var(--red);border-radius:4px;margin-top:4px}
+#modal{position:fixed;inset:0;background:#0007;z-index:50;overflow:auto;padding:20px}
+.sidebar a{text-decoration:none}
+@media(max-width:900px){main.main{margin-left:205px;padding:22px}}
+@media(max-width:650px){main.main{margin-left:0;padding:17px}}
+
+</style></head><body>
+<div id=login></div>
+<div id=app class="app" hidden>
+<aside class="sidebar" id="sidebar">
+  <div class="logo"><div class="logo-mark">中</div><div><strong>Zaayka</strong><small>ADMIN CONSOLE</small></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <button class="nav-btn" onclick="location.href='admin.html'"><span>▦</span>Overview</button>
+  <button class="nav-btn" onclick="location.href='admin.html'"><span>▤</span>Orders</button>
+  <button class="nav-btn" onclick="location.href='admin.html'"><span>🍽</span>Tables & Billing</button>
+  <button class="nav-btn" onclick="location.href='admin.html'"><span>♨</span>Menu management</button>
+  <button class="nav-btn" onclick="location.href='admin.html'"><span>▥</span>Sales & reports</button>
+  <button class="nav-btn" onclick="location.href='admin.html'"><span>🎁</span>Offers & rates</button>
+  <button class="nav-btn" onclick="location.href='admin.html'"><span>☺</span>Staff</button>
+  <button class="nav-btn" onclick="location.href='admin.html'"><span>⚙</span>Settings</button>
+  <button class="nav-btn" onclick="location.href='crm.html'"><span>☎</span>Customers (CRM)</button>
+  <button class="nav-btn active"><span>🏪</span>Purchase / Kharcha / Vendor</button>
+  <div class="side-bottom"><div class="nav-label">ACCOUNT</div><button class="nav-btn" onclick="logout()"><span>↪</span>Sign out</button></div>
+</aside>
+<main class="main">
+ <div class="topbar"><div style="display:flex;gap:12px;align-items:flex-start"><button class="btn secondary mobile-menu" id="mobileMenu">☰</button><div><h1>Purchase / Kharcha / Vendor</h1><p>Zaayka · Vendor hisaab aur kharcha</p></div></div><div class="top-actions"><button class="btn secondary" onclick="location.href='admin.html'">← Admin</button></div></div>
+ <div class="toolbar" id="tabs"></div>
+ <div class="toolbar"><span class="muted" style="font-size:11px;align-self:center">Mahina chunein (khali = sab). Vendor ka baaki hamesha poore hisaab ka hota hai.</span><input id=fm type=month style="max-width:190px" onchange="render()"></div>
+ <div id=view></div>
+</main>
+<div id=modal hidden></div>
+</div>
+<script>
+
+let P=[],Y=[],E=[],VL=[],VD=[],VM={},VERR='',TAB='vendors',ME='';
+const TABS=[['vendors','🏪 Vendors'],['purchase','🛒 Purchase'],['payment','💸 Payment'],['kharcha','🧾 Kharcha']];
+const MODES=['Cash','UPI','Bank Transfer','Cheque','Card'];
+const HEADS=['Gas','Kiraya','Bijli','Salary','Repair','Packaging','Safai','Other'];
+const R=n=>Math.round((+n||0)*100)/100;
+const inr=n=>'₹'+R(n).toLocaleString('en-IN');
+const fd=d=>String(d||'').split('-').reverse().join('/');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const inM=d=>{const m=$('#fm').value;return !m||String(d).startsWith(m)};
+const vkey=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
+const modeOpts=()=>MODES.map(m=>`<option>${m}</option>`).join('');
+const vendOpts=()=>'<option value="">-- chunein --</option>'+VL.map((v,i)=>`<option value="${i}">${esc(v.name)}</option>`).join('');
+const sumOf=(a,f)=>R(a.reduce((s,x)=>s+f(x),0));
+
+staffPage(['admin','owner'],s=>{ME=(s&&s.email)||'';tabsDraw();load()});
+
+function tabsDraw(){$('#tabs').innerHTML=TABS.map(t=>`<button class="btn ${t[0]==TAB?'':'secondary'}" onclick="TAB='${t[0]}';tabsDraw();render()">${t[1]}</button>`).join('')}
+async function load(){
+ const q=(t,o)=>SB.from(t).select('*').order(o,{ascending:false}).order('created_at',{ascending:false}).limit(5000);
+ const res=await Promise.all([q('purchases','purchase_date'),q('vendor_payments','paid_on'),q('kharcha','exp_date')]);
+ const vr=await SB.from('vendors').select('*').order('name',{ascending:true}).limit(2000);
+ VERR=vr.error?vr.error.message:'';VD=vr.error?[]:vr.data;
+ const bad=res.find(x=>x.error);
+ if(bad){$('#view').innerHTML='<div class=card><b>Data load nahi hua:</b><br><small>'+esc(bad.error.message)+'</small><br><small>Pehle purchases.sql ko Supabase SQL Editor mein run karein.</small></div>';return}
+ P=res[0].data;Y=res[1].data.map(r=>({...r,supplier:r.vendor,pay_date:r.paid_on,reference:r.note}));E=res[2].data;build();render()}
+
+function build(){
+ const M={},add=n=>{const k=vkey(n);if(k&&!M[k])M[k]={k,name:String(n).trim()}};
+ P.forEach(x=>add(x.supplier));Y.forEach(x=>add(x.supplier));VD.forEach(x=>add(x.name));
+ VL=Object.values(M).sort((a,b)=>a.name.localeCompare(b.name));
+ VM={};VD.forEach(x=>{VM[vkey(x.name)]=x})}
+
+function render(){({vendors:rVendors,purchase:rPurchase,payment:rPayment,kharcha:rKharcha})[TAB]()}
+
+function stat(k){
+ const p=sumOf(P.filter(x=>vkey(x.supplier)==k),x=>+x.amount),y=sumOf(Y.filter(x=>vkey(x.supplier)==k),x=>+x.amount);
+ return{p,y,b:R(p-y)}}
+
+
+/* ---------- Vendor details (registration) ---------- */
+const sqlMsg=()=>'<div class="panel"><b>Vendor table abhi bani nahi hai.</b><p class="muted" style="font-size:12px">Supabase ke SQL Editor mein vendors_setup.sql run karein, phir page refresh karein.<br>('+esc(VERR)+')</p></div>';
+function vFormHtml(v){v=v||{};return `<div class="panel"><div class="panel-head"><h2>${v.id?'Vendor ki detail badlein':'Naya vendor add karein'}</h2><span class="muted" style="font-size:11px">Jab tak vendor ki detail save nahi hoti, uska purchase nahi ban sakta.</span></div>
+ <input type=hidden id=vid value="${esc(v.id||'')}">
+ <div class="form-grid">
+  <div class="field"><label>VENDOR / DUKAAN KA NAAM *</label><input id=vn value="${esc(v.name||'')}" ${v.id?'readonly':''} placeholder="jaise ram entp"></div>
+  <div class="field"><label>CONTACT PERSON KA NAAM *</label><input id=vp value="${esc(v.contact_person||'')}"></div>
+  <div class="field"><label>CONTACT NO. *</label><input id=vc type=tel inputmode=numeric value="${esc(v.contact_no||'')}" placeholder="10 digit mobile number"></div>
+  <div class="field"><label>EMAIL ID (agar hai)</label><input id=ve type=email value="${esc(v.email||'')}"></div>
+  <div class="field"><label>GST NUMBER (agar hai)</label><input id=vg value="${esc(v.gst_no||'')}" maxlength=15 style="text-transform:uppercase" placeholder="15 akshar ka GSTIN"></div>
+  <div class="field"><label>ADDRESS *</label><input id=va value="${esc(v.address||'')}"></div>
+ </div>
+ <div class="toolbar" style="margin-top:6px"><button class="btn" onclick="addVendor()">${v.id?'Detail update karein':'＋ Vendor save karein'}</button>${v.id?'<button class="btn secondary" onclick="render()">Cancel</button>':''}</div></div>`}
+async function addVendor(){
+ const id=$('#vid').value,name=$('#vn').value.trim().replace(/\s+/g,' '),person=$('#vp').value.trim(),phone=$('#vc').value.trim(),mail=$('#ve').value.trim(),gst=$('#vg').value.trim().toUpperCase(),addr=$('#va').value.trim();
+ if(!name)return alert('Vendor ka naam likhein');
+ if(!person)return alert('Contact person ka naam likhein');
+ if(phone.replace(/\D/g,'').length<10)return alert('Contact number sahi likhein (kam se kam 10 digit)');
+ if(mail&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail))return alert('Email ID sahi likhein');
+ if(gst&&!/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(gst))return alert('GST number sahi nahi hai. 15 akshar ka hona chahiye, jaise 08ABCDE1234F1Z5');
+ if(!addr)return alert('Address likhein');
+ const row={contact_person:person,contact_no:phone,email:mail||null,gst_no:gst||null,address:addr};
+ let error;
+ if(id){({error}=await SB.from('vendors').update(row).eq('id',id))}
+ else{
+  const ex=VD.find(v=>vkey(v.name)===vkey(name));if(ex)return alert('Ye vendor pehle se registered hai. List mein "Detail" dabake badlein.');
+  const oldName=(VL.find(v=>v.k===vkey(name))||{}).name;
+  ({error}=await SB.from('vendors').insert({name:oldName||name,...row,added_by:ME||null}))}
+ if(error)return alert(error.message);
+ load()}
+function vEdit(i){const v=VL[i];if(!v)return;const d=VM[v.k];$('#vform').innerHTML=vFormHtml(d||{name:v.name});$('#vform').scrollIntoView({behavior:'smooth'})}
+
+/* ---------- Vendors ---------- */
+function rVendors(){
+ if(VERR){$('#view').innerHTML=sqlMsg();return}
+ const S=VL.map((v,i)=>({v,i,d:VM[v.k],...stat(v.k)})),tp=sumOf(S,x=>x.p),ty=sumOf(S,x=>x.y);
+ $('#view').innerHTML=`<div id=vform>${vFormHtml()}</div>
+ <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+  <div class="stat"><div class="label">TOTAL PURCHASE</div><strong>${inr(tp)}</strong><small>Poore hisaab ka</small></div>
+  <div class="stat"><div class="label">TOTAL DIYA</div><strong>${inr(ty)}</strong><small>Vendors ko payment</small></div>
+  <div class="stat"><div class="label">TOTAL BAAKI</div><strong class="${tp-ty>0?'due':'ok'}">${inr(tp-ty)}</strong><small>Abhi dena hai</small></div></div>
+ <div class="panel"><div class="panel-head"><h2>Vendors</h2><span class="muted" style="font-size:11px">⚠ "Detail baaki" wale vendor ka naya purchase tab banega jab uski detail bhar di jaye.</span></div>
+ <div class="table-wrap"><table><thead><tr><th>VENDOR</th><th>CONTACT</th><th>GST</th><th>PURCHASE</th><th>DIYA</th><th>BAAKI</th><th></th></tr></thead><tbody>
+ ${S.map(x=>`<tr><td><b>${esc(x.v.name)}</b>${x.d?'':'<br><span class="due" style="font-size:10px">⚠ Detail baaki</span>'}</td><td>${x.d?esc(x.d.contact_person)+'<br><span class="muted">'+esc(x.d.contact_no)+'</span>':'—'}</td><td>${esc(x.d&&x.d.gst_no||'—')}</td><td>${inr(x.p)}</td><td>${inr(x.y)}</td><td class="${x.b>0?'due':'ok'}">${inr(x.b)}</td><td style="white-space:nowrap"><button class="btn secondary small" onclick="ledger(${x.i})">Hisaab</button> <button class="btn secondary small" onclick="vEdit(${x.i})">${x.d?'Detail':'Detail bharein'}</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">Abhi koi vendor nahi. Upar se pehla vendor add karein.</td></tr>'}
+ </tbody></table></div></div>`}
+function ledger(i){
+ const v=VL[i];if(!v)return;
+ const L=[...P.filter(x=>vkey(x.supplier)==v.k).map(x=>({d:x.purchase_date,t:'Purchase',n:x.item+(x.quantity?' ('+x.quantity+')':''),dr:+x.amount,cr:0,c:x.created_at})),
+  ...Y.filter(x=>vkey(x.supplier)==v.k).map(x=>({d:x.pay_date,t:'Payment',n:(x.mode||'')+(x.reference?' · '+x.reference:''),dr:0,cr:+x.amount,c:x.created_at}))]
+  .sort((a,b)=>String(a.d).localeCompare(String(b.d))||String(a.c).localeCompare(String(b.c)));
+ let run=0;const s=stat(v.k);
+ $('#modal').innerHTML=`<div class="panel" style="max-width:780px;margin:20px auto"><div class="panel-head"><h2>${esc(v.name)} ka hisaab</h2><button class="btn secondary small" onclick="$('#modal').hidden=true">✕ Band</button></div>
+ <p class="muted" style="font-size:12px">Purchase ${inr(s.p)} · Diya ${inr(s.y)} · <span class="${s.b>0?'due':'ok'}">Baaki ${inr(s.b)}</span></p>
+ <div class="table-wrap"><table><thead><tr><th>DATE</th><th>KYA</th><th>DETAIL</th><th>PURCHASE</th><th>DIYA</th><th>BAAKI</th></tr></thead><tbody>
+ ${L.map(x=>{run=R(run+x.dr-x.cr);return `<tr><td>${fd(x.d)}</td><td>${x.t}</td><td>${esc(x.n)}</td><td>${x.dr?inr(x.dr):''}</td><td>${x.cr?inr(x.cr):''}</td><td>${inr(run)}</td></tr>`}).join('')}</tbody></table></div>
+ <div style="margin-top:14px"><button class="btn" onclick="payFor(${i})">💸 Is vendor ko payment karein</button></div></div>`;
+ $('#modal').hidden=false}
+function payFor(i){$('#modal').hidden=true;TAB='payment';tabsDraw();render();$('#yv').value=i;showDue()}
+
+/* ---------- Purchase ---------- */
+function rPurchase(){
+ if(VERR){$('#view').innerHTML=sqlMsg();return}
+ const L=P.filter(x=>inM(x.purchase_date)),tot=sumOf(L,x=>+x.amount);
+ const form=VD.length?`<div class="form-grid">
+  <div class="field"><label>DATE</label><input id=pd type=date value="${today()}"></div>
+  <div class="field"><label>KIS SE KHARIDA (REGISTERED VENDOR) *</label><select id=pv onchange="showVInfo()"><option value="">-- vendor chunein --</option>${VD.map((v,i)=>`<option value="${i}">${esc(v.name)}</option>`).join('')}</select></div>
+  <div class="field"><label>INVOICE NUMBER *</label><input id=pn placeholder="Vendor ke bill ka number"></div>
+  <div class="field"><label>KYA KHARIDA? *</label><input id=pi placeholder="jaise Atta, Gas cylinder"></div>
+  <div class="field"><label>ITEM KA HSN NUMBER</label><input id=ph inputmode=numeric maxlength=8 placeholder="jaise 1101"></div>
+  <div class="field"><label>KITNA (total)</label><input id=pq placeholder="khali chhodenge to packing se apne aap bharega"></div>
+  <div class="field"><label>PACKING SIZE (ek bag/pack mein kitna)</label><div style="display:flex;gap:8px"><input id=pks type=number step=0.01 inputmode=decimal placeholder="jaise 10" oninput="showPack()"><select id=pku onchange="showPack()" style="max-width:110px"><option>kg</option><option>gm</option><option>litre</option><option>ml</option><option>piece</option><option>box</option></select></div></div>
+  <div class="field"><label>KITNE PACK / BAG LIYE</label><input id=pkc type=number step=1 min=0 inputmode=numeric placeholder="jaise 5" oninput="showPack()"></div>
+  <div class="field"><label>TOTAL AMOUNT ₹ *</label><input id=pa type=number step=0.01 inputmode=decimal></div>
+  <div class="field"><label>ABHI KITNA DIYA? (khali = udhaar)</label><input id=pp type=number step=0.01 inputmode=decimal placeholder="Diya hua ₹"></div>
+  <div class="field"><label>PAYMENT MODE</label><select id=pm>${modeOpts()}</select></div>
+ </div>
+ <p id=pvinfo class="muted" style="font-size:12px;margin:2px 0"></p><p id=ppack style="font-size:13px;margin:2px 0 10px;font-weight:700"></p>
+ <div class="toolbar" style="margin-top:6px"><button type=button class="btn secondary" onclick="document.getElementById('pcCam').click()">📷 Camera se bill ki photo</button><button type=button class="btn secondary" onclick="document.getElementById('pcGal').click()">🖼 Gallery se photo chunein</button><button class="btn" onclick="addPurchase()">＋ Purchase save karein</button></div>
+ <input id=pcCam type=file accept="image/*" capture=environment hidden onchange="pcPick(this.files[0])"><input id=pcGal type=file accept="image/*" hidden onchange="pcPick(this.files[0])">
+ <div id=pcPrev class="muted" style="font-size:11px">Bill ki photo optional hai.</div>`
+ :`<p style="font-size:13px"><b class="due">Abhi koi vendor registered nahi hai.</b><br>Pehle <a href="#" onclick="TAB='vendors';tabsDraw();render();return false" style="color:var(--red);font-weight:700">Vendors tab</a> mein vendor ki detail (GST, contact, address...) bharein, tabhi purchase ban sakta hai.</p>`;
+ $('#view').innerHTML=`<div class="panel"><div class="panel-head"><h2>Naya purchase</h2></div>${form}</div>
+ <div class="panel"><div class="panel-head"><h2>Purchase list</h2><span class="muted" style="font-size:12px">${L.length} purchase · Kul <b>${inr(tot)}</b></span></div>
+ <div class="table-wrap"><table><thead><tr><th>DATE</th><th>KIS SE</th><th>INVOICE</th><th>KYA</th><th>HSN</th><th>PACKING</th><th>KITNA</th><th>AMOUNT</th><th>BILL</th><th></th></tr></thead><tbody>
+ ${L.map(x=>`<tr><td>${fd(x.purchase_date)}</td><td><b>${esc(x.supplier)}</b></td><td>${esc(x.invoice_no||'—')}</td><td>${esc(x.item)}</td><td>${esc(x.hsn_code||'—')}</td><td>${x.pack_size?esc(x.pack_size)+' × '+esc(x.pack_count):'—'}</td><td>${esc(x.quantity||'—')}</td><td>${inr(x.amount)}</td><td>${x.bill_path?`<button class="btn secondary small" onclick="pcView('${x.id}')">Bill dekhein</button>`:'—'}</td><td><button class="btn danger small" onclick="pcDel('${x.id}')">Delete</button></td></tr>`).join('')||'<tr><td colspan="10" class="empty">Koi purchase nahi.</td></tr>'}
+ </tbody></table></div></div>`}
+function packTxt(){const sz=$('#pks').value,u=$('#pku').value,c=$('#pkc').value;if(!(+sz>0)||!(+c>0))return null;return{size:R(sz)+' '+u,count:+c,total:R(sz*c)+' '+u}}
+function showPack(){const p=packTxt();$('#ppack').textContent=p?'Packing: '+p.size+' × '+p.count+' = Total '+p.total:''}
+function showVInfo(){const i=$('#pv').value;if(i===''){$('#pvinfo').textContent='';return}const v=VD[+i];$('#pvinfo').textContent=(v.contact_person||'')+' · '+(v.contact_no||'')+(v.gst_no?' · GST '+v.gst_no:'')}
+async function addPurchase(){
+ const vi=$('#pv').value,inv=$('#pn').value.trim(),item=$('#pi').value.trim(),hsn=$('#ph').value.trim(),amt=R($('#pa').value),paid=R($('#pp').value),pk=packTxt();
+ if(vi==='')return alert('Pehle registered vendor chunein');
+ if(!inv)return alert('Invoice number likhein');
+ if(!item)return alert('Item likhein');
+ if(hsn&&!/^\d{4,8}$/.test(hsn))return alert('HSN number 4 se 8 digit ka hona chahiye');
+ if(!(amt>0))return alert('Amount likhein');
+ if(paid>amt)return alert('Diya hua amount total se zyada nahi ho sakta');
+ const supplier=VD[+vi].name,date=$('#pd').value||today(),qty=$('#pq').value.trim()||(pk?pk.total:null);
+ let path=null;
+ try{
+  if(PCFILE){const blob=await pcCompress(PCFILE);path=Date.now()+'_'+Math.random().toString(36).slice(2,8)+'.jpg';
+   const up=await SB.storage.from('bills').upload(path,blob,{contentType:'image/jpeg'});
+   if(up.error)throw new Error('Photo upload nahi hui: '+up.error.message)}
+  const{error}=await SB.from('purchases').insert({purchase_date:date,supplier,item,quantity:qty,amount:amt,bill_path:path,invoice_no:inv,hsn_code:hsn||null,pack_size:pk?pk.size:null,pack_count:pk?pk.count:null,added_by:ME||null});
+  if(error){if(path)await SB.storage.from('bills').remove([path]);throw error}
+  PCFILE=null;
+  if(paid>0){const r=await SB.from('vendor_payments').insert({paid_on:date,vendor:supplier,amount:paid,mode:$('#pm').value,note:'Invoice '+inv,added_by:ME||null});
+   if(r.error)alert('Purchase save hua, par payment save nahi hui: '+r.error.message)}
+  load()
+ }catch(e){alert((e.message||'Save nahi hua')+(/invoice_no|hsn_code|pack_/.test(e.message||'')?'\n\nPehle vendors_setup.sql Supabase mein run karein.':''))}}
+let PCFILE=null;
+function pcCompress(f){return new Promise(res=>{try{const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{const m=1600,k=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>{URL.revokeObjectURL(u);res(b||f)},'image/jpeg',.8)};img.onerror=()=>res(f);img.src=u}catch(e){res(f)}})}
+function pcPick(f){if(!f)return;PCFILE=f;document.getElementById('pcPrev').textContent='📎 Bill photo chuni gayi: '+(f.name||'photo')+' ('+Math.round(f.size/1024)+' KB)'}
+async function pcView(id){const x=P.find(p=>String(p.id)===String(id));if(!x||!x.bill_path)return;
+ const w=window.open('','_blank');
+ const{data,error}=await SB.storage.from('bills').createSignedUrl(x.bill_path,300);
+ if(error||!data){if(w)w.close();return alert('Bill nahi khul paya: '+(error&&error.message||''))}
+ if(w)w.location=data.signedUrl;else location.href=data.signedUrl}
+async function pcDel(id){const x=P.find(p=>String(p.id)===String(id));if(!x||!confirm('Ye purchase delete karein? (Agar iske saath payment di thi, to wo Payment tab se alag delete karni hogi.)'))return;
+ const{error}=await SB.from('purchases').delete().eq('id',id);if(error)return alert(error.message);
+ if(x.bill_path)await SB.storage.from('bills').remove([x.bill_path]);
+ load()}
+
+/* ---------- Payment ---------- */
+function rPayment(){
+ const L=Y.filter(x=>inM(x.pay_date)),tot=sumOf(L,x=>+x.amount),bm={};
+ L.forEach(x=>{bm[x.mode]=R((bm[x.mode]||0)+ +x.amount)});
+ $('#view').innerHTML=`<div class="panel"><div class="panel-head"><h2>Vendor ko payment</h2></div>
+ <div class="form-grid">
+  <div class="field"><label>DATE</label><input id=yd type=date value="${today()}"></div>
+  <div class="field"><label>VENDOR *</label><select id=yv onchange="showDue()">${vendOpts()}</select></div>
+  <div class="field"><label>AMOUNT ₹ *</label><input id=ya type=number step=0.01 inputmode=decimal></div>
+  <div class="field"><label>MODE</label><select id=ym>${modeOpts()}</select></div>
+  <div class="field"><label>REFERENCE / UTR / CHEQUE NO (optional)</label><input id=yr></div>
+ </div>
+ <p id=ydue style="font-size:13px;margin:4px 0 12px"></p>
+ <button class="btn" onclick="addPayment()">Save payment</button></div>
+ <div class="panel"><div class="panel-head"><h2>Payments</h2><span class="muted" style="font-size:12px">${L.length} payment · Kul <b>${inr(tot)}</b>${Object.keys(bm).length?' · '+Object.keys(bm).map(k=>esc(k)+' '+inr(bm[k])).join(' · '):''}</span></div>
+ <div class="table-wrap"><table><thead><tr><th>DATE</th><th>VENDOR</th><th>AMOUNT</th><th>MODE</th><th>REFERENCE</th><th></th></tr></thead><tbody>
+ ${L.map(x=>`<tr><td>${fd(x.pay_date)}</td><td><b>${esc(x.supplier)}</b></td><td>${inr(x.amount)}</td><td>${esc(x.mode||'')}</td><td>${esc(x.reference||'—')}</td><td><button class="btn danger small" onclick="del('vendor_payments','${x.id}')">Delete</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">Koi payment nahi.</td></tr>'}
+ </tbody></table></div></div>`}
+function showDue(){const i=$('#yv').value;$('#ydue').innerHTML=i===''?'':'Abhi baaki: <b class="'+(stat(VL[i].k).b>0?'due':'ok')+'">'+inr(stat(VL[i].k).b)+'</b>'}
+async function addPayment(){
+ const i=$('#yv').value,amt=R($('#ya').value);
+ if(i==='')return alert('Vendor chunein');if(!(amt>0))return alert('Amount likhein');
+ const v=VL[+i];
+ if(amt>stat(v.k).b&&!confirm('Ye amount baaki se zyada hai ('+inr(stat(v.k).b)+'). Phir bhi save karein?'))return;
+ const{error}=await SB.from('vendor_payments').insert({paid_on:$('#yd').value||today(),vendor:v.name,amount:amt,mode:$('#ym').value,note:$('#yr').value.trim()||null,added_by:ME||null});
+ if(error)return alert(error.message);load()}
+
+/* ---------- Kharcha ---------- */
+function rKharcha(){
+ const L=E.filter(x=>inM(x.exp_date)),H={},add=(n,v)=>{const name=String(n||'Other').trim()||'Other',k=name.toLowerCase();(H[k]=H[k]||{n:name,v:0}).v=R(H[k].v+v)};
+ L.forEach(x=>add(x.head,+x.amount));
+ P.filter(x=>inM(x.purchase_date)).forEach(x=>add(x.item,+x.amount));
+ const K=Object.values(H).sort((a,b)=>b.v-a.v),mx=K.length?K[0].v:1,tot=sumOf(K,h=>h.v),te=sumOf(L,x=>+x.amount);
+ $('#view').innerHTML=`<div class="panel"><div class="panel-head"><h2>Naya kharcha</h2></div>
+ <div class="form-grid">
+  <div class="field"><label>DATE</label><input id=ed type=date value="${today()}"></div>
+  <div class="field"><label>KIS CHEEZ PAR *</label><input id=eh list=heads placeholder="Gas, Kiraya, Bijli..."></div>
+  <div class="field"><label>DETAIL (optional)</label><input id=ei></div>
+  <div class="field"><label>AMOUNT ₹ *</label><input id=ea type=number step=0.01 inputmode=decimal></div>
+  <div class="field"><label>MODE</label><select id=em>${modeOpts()}</select></div>
+  <div class="field"><label>NOTE (optional)</label><input id=en></div>
+ </div>
+ <datalist id=heads>${HEADS.map(c=>`<option value="${c}">`).join('')}</datalist>
+ <button class="btn" onclick="addExpense()">Save kharcha</button></div>
+ <div class="panel"><div class="panel-head"><h2>Kis cheez mein kitna gaya</h2><span class="muted" style="font-size:12px">Purchase items + Kharcha · <b>${inr(tot)}</b></span></div>
+ ${K.map(h=>`<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:12px"><span>${esc(h.n)}</span><b>${inr(h.v)}</b></div><div class=bar style="width:${Math.max(3,h.v*100/mx)}%"></div></div>`).join('')||'<div class="empty">Abhi koi data nahi</div>'}</div>
+ <div class="panel"><div class="panel-head"><h2>Kharcha entries</h2><span class="muted" style="font-size:12px">${L.length} entry · Kul <b>${inr(te)}</b></span></div>
+ <div class="table-wrap"><table><thead><tr><th>DATE</th><th>KIS CHEEZ PAR</th><th>DETAIL</th><th>AMOUNT</th><th>MODE</th><th>NOTE</th><th></th></tr></thead><tbody>
+ ${L.map(x=>`<tr><td>${fd(x.exp_date)}</td><td><b>${esc(x.head)}</b></td><td>${esc(x.item||'—')}</td><td>${inr(x.amount)}</td><td>${esc(x.mode||'')}</td><td>${esc(x.notes||'—')}</td><td><button class="btn danger small" onclick="del('kharcha','${x.id}')">Delete</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">Koi kharcha nahi.</td></tr>'}
+ </tbody></table></div></div>`}
+async function addExpense(){
+ const h=$('#eh').value.trim(),amt=R($('#ea').value);
+ if(!h)return alert('Likhein kis cheez par kharcha hua');if(!(amt>0))return alert('Amount likhein');
+ const{error}=await SB.from('kharcha').insert({exp_date:$('#ed').value||today(),head:h,item:$('#ei').value.trim()||null,amount:amt,mode:$('#em').value,notes:$('#en').value.trim()||null,added_by:ME||null});
+ if(error)return alert(error.message);load()}
+
+async function del(t,id){
+ if(!confirm('Ye entry delete karein?'))return;
+ const{error}=await SB.from(t).delete().eq('id',id);
+ if(error)return alert(error.message);load()}
+
+$('#mobileMenu').onclick=()=>$('#sidebar').classList.toggle('open');
+</script></body></html>
