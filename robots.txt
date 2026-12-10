@@ -1,0 +1,9 @@
+User-agent: *
+Disallow: /admin.html
+Disallow: /owner.html
+Disallow: /kitchen.html
+Disallow: /crm.html
+Disallow: /purchases.html
+Disallow: /bill.html
+Disallow: /config.js
+Disallow: /ca-extra.js

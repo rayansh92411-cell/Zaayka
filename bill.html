@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bill | Zaayka</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self';"><title>Bill | Zaayka</title>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <style>
 *{box-sizing:border-box}
@@ -27,11 +27,20 @@ button{display:block;width:100%;margin-top:14px;padding:14px;border:0;border-rad
 <div class="wrap"><div class="bill" id="bill">Bill load ho raha hai...</div></div>
 <script>
 let D=null;
+function sanitize(r){
+ if(!r||typeof r!=='object'||!Array.isArray(r.i)||r.i.length>200)return null;
+ const S=(v,n)=>String(v==null?'':v).slice(0,n);
+ const N=(v,max)=>{v=Number(v);return isFinite(v)&&v>=0?Math.min(v,max):0};
+ return{t:S(r.t,10),n:S(r.n,60),d:N(r.d,8.64e15),
+  o:(Array.isArray(r.o)?r.o:[]).slice(0,50).map(x=>S(x,12)),
+  p:S(r.p,40),s:N(r.s,1e7),c:N(r.c,1e7),
+  i:r.i.map(x=>Array.isArray(x)?[S(x[0],80),N(x[1],1e6),Math.min(999,Math.max(1,Math.floor(N(x[2],999))||1)),(x[3]===1||x[3]==='1')?1:0]:null).filter(Boolean)};
+}
 function decode(){
  try{
   let h=location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/');
   while(h.length%4)h+='=';
-  return JSON.parse(decodeURIComponent(escape(atob(h))));
+  return sanitize(JSON.parse(decodeURIComponent(escape(atob(h)))));
  }catch(e){return null}
 }
 function calc(d){

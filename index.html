@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#6e1319" />
+<meta name="referrer" content="no-referrer" />
 <link rel="manifest" href="manifest.json">
 <title>Zaayka — Dine-in Ordering</title>
 <meta name="description" content="Order authentic Chinese dishes straight from your table at Zaayka.">
@@ -2056,7 +2057,9 @@ const supabaseClient = window.supabase?.createClient(SUPABASE_URL, SUPABASE_PUBL
 
 const params = new URLSearchParams(location.search);
 const tableRaw = params.get('table') || params.get('tableNumber') || params.get('table_id');
-const table = /^\d+$/.test(tableRaw||'') ? tableRaw : null;
+const tableNum = /^\d+$/.test(tableRaw||'') ? Number(tableRaw) : 0;
+const table = (tableNum >= 1 && tableNum <= 500) ? String(tableNum) : null;
+const safeUrl = u => { const s = String(u || '').trim(); return /^https?:\/\//i.test(s) ? s : ''; };
 const tablePill = document.getElementById('tablePill');
 if (table) {
   tablePill.hidden = false;
@@ -2086,7 +2089,7 @@ document.getElementById('menuToggle').addEventListener('click',()=>document.getE
 document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('open')));
 
 let menuItems = [];
-let cart = (()=>{try{return JSON.parse(localStorage.cart||'[]')}catch(e){return []}})();
+let cart = (()=>{try{const a=JSON.parse(localStorage.cart||'[]');return Array.isArray(a)?a.filter(x=>x&&x.id!=null).map(x=>({...x,qty:Math.max(1,Math.min(50,Math.floor(Number(x.qty)||1))),note:x.note?String(x.note).slice(0,120):''})):[]}catch(e){return []}})();
 let activeCategory = 'All';
 let vegOnly = false;
 let searchTerm = '';
@@ -2213,8 +2216,9 @@ function renderMenu() {
   }
   empty.hidden=true;grid.hidden=false;grid.className='product-grid';
   grid.innerHTML=items.map((item,idx)=>{
-    const image=item.image
-      ? `<img class="product-image" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;product-image-placeholder&quot;>🥢</div>'">`
+    const imgSrc=safeUrl(item.image);
+    const image=imgSrc
+      ? `<img class="product-image" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;product-image-placeholder&quot;>🥢</div>'">`
       : '<div class="product-image-placeholder">🥢</div>';
     const c=cart.find(x=>x.id===item.id);
     const actionBtn=c
@@ -2252,8 +2256,9 @@ function renderSpecials() {
   if (!list.length) { sec.hidden = true; return; }
   sec.hidden = false;
   row.innerHTML = list.map(item => {
-    const img = item.image
-      ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;sp-ph&quot;>🥢</div>'">`
+    const imgSrc = safeUrl(item.image);
+    const img = imgSrc
+      ? `<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;sp-ph&quot;>🥢</div>'">`
       : '<div class="sp-ph">🥢</div>';
     const c = cart.find(x => x.id === item.id);
     const btn = c
@@ -2371,8 +2376,9 @@ function renderUpsell() {
   return `<div class="cart-upsell">
     <div class="cart-upsell-head">Complete your meal</div>
     <div class="upsell-row">${picks.map(m=>{
-      const img=m.image
-        ? `<img src="${escapeHtml(m.image)}" alt="${escapeHtml(m.name)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;upsell-ph&quot;>🥢</div>'">`
+      const imgSrc=safeUrl(m.image);
+      const img=imgSrc
+        ? `<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(m.name)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;upsell-ph&quot;>🥢</div>'">`
         : '<div class="upsell-ph">🥢</div>';
       return `<div class="upsell-card">
         ${img}
@@ -2400,8 +2406,9 @@ function renderCart() {
   }else{
     const cards=cart.map(x=>{
       const m=menuItems.find(i=>i.id===x.id)||{};
-      const thumb=m.image
-        ? `<img class="cart-thumb" src="${escapeHtml(m.image)}" alt="${escapeHtml(x.name)}" onerror="this.outerHTML='<div class=&quot;cart-thumb-ph&quot;>🥢</div>'">`
+      const thumbSrc=safeUrl(m.image);
+      const thumb=thumbSrc
+        ? `<img class="cart-thumb" src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(x.name)}" onerror="this.outerHTML='<div class=&quot;cart-thumb-ph&quot;>🥢</div>'">`
         : '<div class="cart-thumb-ph">🥢</div>';
       const isVeg=m.veg!==false;
       const showNote=openNoteIds.has(x.id)||!!(x.note&&x.note.trim());
@@ -2654,7 +2661,7 @@ async function track(){
   sec.hidden=false;el=$('#stt');
   if(o.status=='served'){el.dataset.i='fb';localStorage.session_done=String(id);
     el.innerHTML=`<div class="kicker">Thank you</div><h3 class="serif" style="margin:6px 0;font-size:30px">How was your meal? 🙏</h3><div id="gr"></div><div>${[1,2,3,4,5].map(n=>`<button class="s1" id="s${n}" aria-label="${n} stars" onclick="rate(${n})">☆</button>`).join('')}</div><textarea class="fld" id="fc" rows="2" placeholder="Feedback (optional)"></textarea><button class="add-btn tb2" onclick="sendFb()">Submit</button>`;
-    supabaseClient.rpc('get_review_url').then(r=>{if(r.data&&$('#gr'))$('#gr').innerHTML=`<a href="${escapeHtml(r.data)}" target="_blank" rel="noopener"><button class="add-btn tb2">⭐ Review us on Google</button></a>`});return}
+    supabaseClient.rpc('get_review_url').then(r=>{const u=safeUrl(r.data);if(u&&$('#gr'))$('#gr').innerHTML=`<a href="${escapeHtml(u)}" target="_blank" rel="noopener noreferrer"><button class="add-btn tb2">⭐ Review us on Google</button></a>`});return}
   if(o.status=='rejected'){el.dataset.i='rj';
     const sids=JSON.parse(localStorage.session_oids||'[]').filter(x=>x!==String(id));
     localStorage.session_oids=JSON.stringify(sids);
@@ -2698,7 +2705,7 @@ function renderBookModal(orders){
   const rows=orders.map(order=>{
     const header=orders.length>1?`<div class="book-line-note" style="padding-left:0;color:#8c1b23;font-weight:700;margin-top:4px">— Order #${escapeHtml(order.id)} —</div>`:'';
     const itemsHtml=Array.isArray(order.list)&&order.list.length
-      ? order.list.map(it=>{itemNum++;return `<div class="book-line"><span>${itemNum}. ${escapeHtml(it.name)} × ${it.qty}</span><span>${money(Number(it.price||0)*Number(it.qty||1))}</span></div>${it.note?`<div class="book-line-note">✎ Note: ${escapeHtml(it.note)}</div>`:''}`;}).join('')
+      ? order.list.map(it=>{itemNum++;return `<div class="book-line"><span>${itemNum}. ${escapeHtml(it.name)} × ${Number(it.qty||1)}</span><span>${money(Number(it.price||0)*Number(it.qty||1))}</span></div>${it.note?`<div class="book-line-note">✎ Note: ${escapeHtml(it.note)}</div>`:''}`;}).join('')
       : String(order.items||'').split(',').map(s=>s.trim()).filter(Boolean).map(s=>{itemNum++;return `<div class="book-line"><span>${itemNum}. ${escapeHtml(s)}</span><span></span></div>`;}).join('');
     const instrHtml=order.instr?`<div class="book-instr">Kitchen note: ${escapeHtml(order.instr)}</div>`:'';
     return header+itemsHtml+instrHtml;
